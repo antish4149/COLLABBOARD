@@ -6,7 +6,17 @@ const cors = require('cors');
 const dotenv = require('dotenv');
 const path = require('path');
 
-dotenv.config();
+dotenv.config({ path: path.join(__dirname, '.env') });
+
+if (!process.env.JWT_SECRET) {
+  console.error('❌ JWT_SECRET is required');
+  process.exit(1);
+}
+
+if (!process.env.MONGODB_URI) {
+  console.error('❌ MONGODB_URI is required');
+  process.exit(1);
+}
 
 const app = express();
 const server = http.createServer(app);
@@ -42,7 +52,7 @@ app.get('/api/health', (req, res) => res.json({ status: 'OK', timestamp: new Dat
 require('./socket/whiteboard')(io);
 
 // Connect to MongoDB
-mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost:27017/collabboard')
+mongoose.connect(process.env.MONGODB_URI)
   .then(() => {
     console.log('✅ MongoDB connected successfully');
     const PORT = process.env.PORT || 5000;
