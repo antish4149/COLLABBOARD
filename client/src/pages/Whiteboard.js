@@ -19,7 +19,6 @@ export default function Whiteboard() {
   const navigate = useNavigate();
   const socketRef = useRef(null);
 
-  const [roomData, setRoomData] = useState(null);
   const [users, setUsers] = useState([]);
   const [messages, setMessages] = useState([]);
   const [activePanel, setActivePanel] = useState('chat');
@@ -32,19 +31,26 @@ export default function Whiteboard() {
   const [isHost, setIsHost] = useState(false);
 
   const canvas = useCanvas();
+  const {
+    canvasRef,
+    restoreSnapshot,
+    drawRemote,
+    loadImage,
+    initCanvas,
+    resizeCanvas
+  } = canvas;
 
   // ── Init room ────────────────────────────────────────────────
   useEffect(() => {
     const init = async () => {
       try {
         const res = await API.get(`/rooms/${roomId}`);
-        setRoomData(res.data);
         setIsHost(res.data.hostId === user?.id);
         setMessages(res.data.messages || []);
 
         // Restore canvas from DB snapshot
         if (res.data.canvasSnapshot) {
-          canvas.restoreSnapshot(res.data.canvasSnapshot);
+          restoreSnapshot(res.data.canvasSnapshot);
         }
       } catch (err) {
         toast.error(err.response?.data?.message || 'Room not found');
@@ -53,15 +59,15 @@ export default function Whiteboard() {
       }
     };
     init();
-  }, [roomId]);
+  }, [roomId, navigate, restoreSnapshot, user?.id]);
 
   // ── Canvas init & resize ─────────────────────────────────────
   useEffect(() => {
-    canvas.initCanvas();
-    const handleResize = () => canvas.resizeCanvas();
+    initCanvas();
+    const handleResize = () => resizeCanvas();
     window.addEventListener('resize', handleResize);
     return () => window.removeEventListener('resize', handleResize);
-  }, []);
+  }, [initCanvas, resizeCanvas]);
 
   // ── Socket connection ─────────────────────────────────────────
   useEffect(() => {
@@ -74,22 +80,22 @@ export default function Whiteboard() {
 
     // Receive canvas restore from server
     socket.on('canvas-restore', ({ canvasSnapshot }) => {
-      if (canvasSnapshot) canvas.restoreSnapshot(canvasSnapshot);
+      if (canvasSnapshot) restoreSnapshot(canvasSnapshot);
     });
 
     // Receive remote drawings
     socket.on('draw', (drawData) => {
-      canvas.drawRemote(drawData);
+      drawRemote(drawData);
     });
 
     // History sync (undo/redo from others)
     socket.on('history-change', ({ canvasSnapshot }) => {
-      if (canvasSnapshot) canvas.restoreSnapshot(canvasSnapshot);
+      if (canvasSnapshot) restoreSnapshot(canvasSnapshot);
     });
 
     // Clear board from others
     socket.on('clear-board', () => {
-      const c = canvas.canvasRef.current;
+      const c = canvasRef.current;
       const ctx = c?.getContext('2d');
       if (c && ctx) {
         ctx.clearRect(0, 0, c.width, c.height);
@@ -114,7 +120,7 @@ export default function Whiteboard() {
     // File share
     socket.on('file-share', (fileData) => {
       if (fileData.type?.startsWith('image/')) {
-        canvas.loadImage(fileData.dataUrl);
+        loadImage(fileData.dataUrl);
         toast.info(`${fileData.uploaderName} shared an image`);
       }
     });
@@ -134,7 +140,7 @@ export default function Whiteboard() {
       socket.off('file-share');
       socket.off('canvas-saved');
     };
-  }, [roomId, user]);
+  }, [roomId, user, restoreSnapshot, drawRemote, canvasRef, loadImage]);
 
   // ── Draw handler (emit to socket) ───────────────────────────
   const handleDraw = useCallback((e) => {
