@@ -1,0 +1,204 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg);
+  overflow: hidden;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  height: 52px;
+  flex-shrink: 0;
+  z-index: 10;
+}
+
+.headerLeft { display: flex; align-items: center; gap: 12px; }
+.headerRight { display: flex; align-items: center; gap: 8px; }
+
+.logoMark {
+  width: 32px; height: 32px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 16px; cursor: pointer; flex-shrink: 0;
+}
+
+.roomBadge {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 7px; padding: 5px 11px;
+  font-family: 'DM Mono', monospace; font-size: 12px; color: var(--text2);
+}
+.roomBadge strong { color: var(--accent); }
+
+.dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent3); display: inline-block;
+  box-shadow: 0 0 6px var(--accent3);
+  animation: pulse 2s infinite;
+}
+
+.userCount { font-size: 12px; color: var(--text2); font-family: 'DM Mono', monospace; }
+
+.hostBadge {
+  background: linear-gradient(135deg, rgba(124,92,252,0.2), rgba(252,92,125,0.15));
+  border: 1px solid rgba(124,92,252,0.35);
+  border-radius: 6px; padding: 3px 9px;
+  font-size: 10px; font-weight: 700; color: var(--accent);
+  letter-spacing: 0.06em; text-transform: uppercase;
+}
+
+.iconBtn {
+  width: 34px; height: 34px; border-radius: 7px;
+  background: var(--surface2); border: 1px solid var(--border);
+  font-size: 15px; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.iconBtn:hover { border-color: var(--accent); }
+
+.btnOutline {
+  padding: 7px 14px; border: 1px solid var(--border); border-radius: 7px;
+  background: transparent; color: var(--text2); font-size: 12px; font-weight: 600;
+  transition: all 0.2s;
+}
+.btnOutline:hover { border-color: var(--accent); color: var(--accent); }
+.btnOutline.danger:hover { border-color: var(--danger); color: var(--danger); }
+
+/* Body */
+.body {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Canvas */
+.canvasWrap {
+  flex: 1;
+  overflow: hidden;
+  background: #ffffff;
+  position: relative;
+}
+
+/* Right Panel */
+.rightPanel {
+  width: 280px;
+  background: var(--surface);
+  border-left: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.panelTabs {
+  display: flex;
+  border-bottom: 1px solid var(--border);
+}
+
+.panelTab {
+  flex: 1; padding: 10px 6px;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+  color: var(--text2); border: none; background: transparent;
+  border-bottom: 2px solid transparent; transition: all 0.2s;
+}
+.panelTab.active { color: var(--accent); border-bottom-color: var(--accent); }
+.panelTab:hover:not(.active) { color: var(--text); }
+
+/* Bottom Bar */
+.bottomBar {
+  height: 44px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  flex-shrink: 0;
+  overflow-x: auto;
+}
+
+.bottomBtn {
+  display: flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 7px; border: 1px solid var(--border);
+  background: transparent; color: var(--text2); font-size: 12px; font-weight: 600;
+  white-space: nowrap; transition: all 0.2s;
+}
+.bottomBtn:hover { border-color: var(--accent); color: var(--accent); }
+.bottomBtn.active { background: rgba(124,92,252,0.15); border-color: var(--accent); color: var(--accent); }
+
+.shareIndicator {
+  display: flex; align-items: center; gap: 6px; margin-left: auto;
+  font-size: 12px; font-family: 'DM Mono', monospace; color: var(--accent3);
+}
+
+/* Modals */
+.overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.7);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; backdrop-filter: blur(4px);
+  animation: fadeIn 0.2s ease;
+}
+
+.modal {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 16px; padding: 30px; width: 380px; max-width: 90vw;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  animation: popIn 0.25s cubic-bezier(0.16,1,0.3,1);
+}
+
+.modal h3 { font-size: 20px; font-weight: 800; margin-bottom: 6px; }
+.modal p { color: var(--text2); font-size: 13px; margin-bottom: 20px; }
+
+.modalActions { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+
+.btnAccent {
+  flex: 1; padding: 10px; background: var(--accent); border: none;
+  border-radius: 8px; color: #fff; font-size: 13px; font-weight: 700;
+  transition: opacity 0.2s; min-width: 100px;
+}
+.btnAccent:hover { opacity: 0.85; }
+.btnAccent.danger { background: var(--danger); }
+
+.modalActions .btnOutline { flex: 1; min-width: 100px; }
+
+/* Save options */
+.saveOptions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px 0; }
+.saveOpt {
+  padding: 18px 12px; border: 1px solid var(--border); border-radius: 10px;
+  cursor: pointer; text-align: center; transition: all 0.2s; background: var(--surface2);
+  font-size: 13px; font-weight: 600;
+}
+.saveOpt:hover { border-color: var(--accent); background: rgba(124,92,252,0.08); }
+.saveOptIcon { font-size: 26px; margin-bottom: 8px; }
+
+/* Share modal */
+.roomIdDisplay {
+  background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 16px; font-family: 'DM Mono', monospace; font-size: 20px;
+  font-weight: 500; letter-spacing: 0.15em; color: var(--accent); text-align: center;
+  margin: 10px 0 16px;
+}
+
+.shareLinkRow { display: flex; gap: 8px; }
+.shareInput {
+  flex: 1; background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 8px; padding: 9px 12px; font-family: 'DM Mono', monospace;
+  font-size: 11px; color: var(--text2); outline: none;
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.copyBtn {
+  padding: 9px 14px; background: var(--accent); border: none; border-radius: 8px;
+  color: #fff; font-size: 12px; font-weight: 700; transition: opacity 0.2s;
+}
+.copyBtn:hover { opacity: 0.85; }
+
+@media (max-width: 768px) {
+  .rightPanel { display: none; }
+  .header { padding: 8px 12px; }
+  .roomBadge span:not(strong) { display: none; }
+}

@@ -1,0 +1,78 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap');
+
+:root {
+  --bg: #0a0a0f;
+  --surface: #12121a;
+  --surface2: #1a1a26;
+  --border: #2a2a3d;
+  --accent: #7c5cfc;
+  --accent-hover: #6a4ae8;
+  --accent2: #fc5c7d;
+  --accent3: #5cf8d3;
+  --text: #e8e8f0;
+  --text2: #8888aa;
+  --text3: #555577;
+  --canvas-bg: #ffffff;
+  --danger: #fc5c7d;
+  --success: #5cf8d3;
+  --warning: #f8c55c;
+}
+
+body.light {
+  --bg: #f0f0f8;
+  --surface: #ffffff;
+  --surface2: #f5f5ff;
+  --border: #d0d0e8;
+  --text: #1a1a2e;
+  --text2: #5555aa;
+  --text3: #9999bb;
+  --canvas-bg: #ffffff;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html { font-size: 16px; }
+
+body {
+  font-family: 'Syne', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  height: 100vh;
+  overflow: hidden;
+  transition: background 0.3s, color 0.3s;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+button { cursor: pointer; font-family: 'Syne', sans-serif; }
+input, textarea { font-family: 'Syne', sans-serif; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--text3); }
+
+/* React Toastify overrides */
+.Toastify__toast {
+  background: var(--surface) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  font-family: 'Syne', sans-serif !important;
+  border-radius: 10px !important;
+}
+.Toastify__progress-bar { background: var(--accent) !important; }
+.Toastify__close-button { color: var(--text2) !important; }
+
+/* Animations */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+@keyframes popIn { 0% { transform: scale(0.8); opacity:0; } 100% { transform: scale(1); opacity:1; } }

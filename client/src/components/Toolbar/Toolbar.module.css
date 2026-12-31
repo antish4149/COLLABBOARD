@@ -1,0 +1,70 @@
+.toolbar {
+  width: 60px;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+  gap: 3px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex-shrink: 0;
+}
+
+.toolBtn {
+  width: 44px; height: 44px; border-radius: 10px;
+  border: 1px solid transparent; background: transparent;
+  color: var(--text2); font-size: 18px;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s; position: relative; flex-shrink: 0;
+}
+.toolBtn:hover:not(:disabled) { background: var(--surface2); color: var(--text); border-color: var(--border); }
+.toolBtn.active { background: rgba(124,92,252,0.15); border-color: rgba(124,92,252,0.4); color: var(--accent); }
+.toolBtn.danger { color: var(--danger); }
+.toolBtn.danger:hover { background: rgba(252,92,125,0.1); border-color: rgba(252,92,125,0.3); }
+.toolBtn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+.tooltip {
+  position: absolute; left: calc(100% + 10px); top: 50%; transform: translateY(-50%);
+  background: var(--surface); border: 1px solid var(--border); border-radius: 6px;
+  padding: 4px 10px; font-size: 11px; font-family: 'DM Mono', monospace;
+  white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity 0.15s;
+  color: var(--text); z-index: 100; font-weight: 400;
+}
+.tooltip em { color: var(--text2); font-style: normal; }
+.toolBtn:hover .tooltip { opacity: 1; }
+
+.divider { width: 32px; height: 1px; background: var(--border); margin: 5px 0; flex-shrink: 0; }
+
+/* Color section */
+.section {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 5px; padding: 4px 0;
+}
+
+.colorDot {
+  width: 24px; height: 24px; border-radius: 50%;
+  cursor: pointer; transition: transform 0.15s;
+  position: relative; flex-shrink: 0;
+}
+.colorDot:hover { transform: scale(1.25); }
+.colorDot.activeColor {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+}
+
+.colorPicker {
+  width: 24px; height: 24px; border-radius: 50%; border: 1px solid var(--border);
+  cursor: pointer; padding: 0; background: transparent; overflow: hidden;
+}
+
+/* Brush buttons */
+.brushBtn {
+  width: 44px; height: 30px; border-radius: 7px; background: transparent;
+  border: 1px solid transparent; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: all 0.15s;
+}
+.brushBtn:hover { background: var(--surface2); border-color: var(--border); }
+.brushBtn.activeBrush { background: rgba(124,92,252,0.15); border-color: var(--accent); }
+.brushDot { border-radius: 50%; transition: all 0.15s; }
