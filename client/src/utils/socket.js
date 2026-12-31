@@ -3,6 +3,7 @@ import { io } from 'socket.io-client';
 let socket = null;
 
 export const getSocket = () => {
+  const token = localStorage.getItem('cb_token');
   if (!socket) {
     const SOCKET_URL = process.env.REACT_APP_SOCKET_URL || 
       (process.env.NODE_ENV === 'production' ? window.location.origin : 'http://localhost:5000');
@@ -11,7 +12,10 @@ export const getSocket = () => {
       autoConnect: false,
       withCredentials: true,
       transports: ['websocket', 'polling'],
+      auth: { token },
     });
+  } else {
+    socket.auth = { token };
   }
   return socket;
 };
@@ -23,8 +27,6 @@ export const connectSocket = () => {
 };
 
 export const disconnectSocket = () => {
-  if (socket?.connected) {
-    socket.disconnect();
-    socket = null;
-  }
+  socket?.disconnect();
+  socket = null;
 };
