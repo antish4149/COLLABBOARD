@@ -91,7 +91,10 @@ router.post('/:roomId/save', auth, async (req, res) => {
   try {
     const { canvasSnapshot } = req.body;
     const room = await Room.findOneAndUpdate(
-      { roomId: req.params.roomId.toUpperCase() },
+      {
+        roomId: req.params.roomId.toUpperCase(),
+        $or: [{ host: req.user._id }, { participants: req.user._id }]
+      },
       { canvasSnapshot, updatedAt: Date.now() },
       { new: true }
     );
@@ -115,10 +118,14 @@ router.post('/:roomId/message', auth, async (req, res) => {
       timestamp: new Date()
     };
 
-    await Room.findOneAndUpdate(
-      { roomId: req.params.roomId.toUpperCase() },
+    const room = await Room.findOneAndUpdate(
+      {
+        roomId: req.params.roomId.toUpperCase(),
+        $or: [{ host: req.user._id }, { participants: req.user._id }]
+      },
       { $push: { messages: msg } }
     );
+    if (!room) return res.status(404).json({ message: 'Room not found or access denied' });
     res.json(msg);
   } catch (err) {
     res.status(500).json({ message: 'Failed to save message' });
