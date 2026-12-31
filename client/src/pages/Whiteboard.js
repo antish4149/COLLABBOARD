@@ -69,8 +69,7 @@ export default function Whiteboard() {
     socketRef.current = socket;
 
     socket.emit('join-room', {
-      roomId,
-      user: { id: user?.id, name: user?.name, role: isHost ? 'Host' : 'Participant' }
+      roomId
     });
 
     // Receive canvas restore from server
